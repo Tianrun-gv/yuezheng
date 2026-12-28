@@ -1,0 +1,40 @@
+server:
+  address: 127.0.0.1            # 只在本机访问；要给别人用时，前面加带 HTTPS 的反向代理
+  port: ${YZ_PORT:8790}
+  servlet:
+    session:
+      timeout: 8h
+      cookie: { name: YZSESSION, http-only: true, same-site: strict, secure: "${YZ_HTTPS:false}" }   # 前面有 HTTPS 时设成 true
+  tomcat: { max-http-form-post-size: 1MB }
+spring:
+  application: { name: yuezheng }
+  main: { banner-mode: "off" }
+  autoconfigure: { exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration }  # 账号自己管，不要默认用户
+  datasource:
+    url: jdbc:h2:file:${yz.home}/data/db/${YZ_DB:demo};MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;WRITE_DELAY=0  # 提交后立刻写盘，默认会攒半秒
+    username: sa
+    password: ""
+  sql:
+    init: { mode: always, encoding: UTF-8 }
+  web:
+    resources: { static-locations: "file:${yz.home}/frontend/dist/" }
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  global-config:
+    banner: false
+    db-config: { update-strategy: always }   # 更新时空值也写进去，改之前都先读出整行并加锁
+yz:
+  home: ${YZ_HOME:..}
+  demo: ${YZ_DEMO:true}         # 演示：带示例班级和作文，登录页可以直接选身份
+  news: https://www.chinanews.com.cn/rss/culture.xml,https://www.chinanews.com.cn/rss/society.xml,https://www.chinanews.com.cn/rss/edu.xml,https://www.chinanews.com.cn/rss/life.xml
+  ai:
+    url: ${YZ_AI_URL:http://127.0.0.1:8792}
+    key: ${YZ_AI_KEY:}
+---
+# 正式使用 MySQL：启动时加 SPRING_PROFILES_ACTIVE=mysql，并设好下面几个环境变量
+spring:
+  config: { activate: { on-profile: mysql } }
+  datasource:
+    url: jdbc:mysql://${YZ_MYSQL_HOST:127.0.0.1:3306}/${YZ_MYSQL_DB:yuezheng}?characterEncoding=utf8&connectionTimeZone=LOCAL
+    username: ${YZ_MYSQL_USER:yuezheng}
+    password: ${YZ_MYSQL_PASSWORD:}

@@ -1,0 +1,59 @@
+{
+ "agent": {
+  "n": 128,
+  "right": 106,
+  "missed": [
+   9,
+   78
+  ],
+  "cleared": [
+   37,
+   50
+  ],
+  "unsure": 0,
+  "stable": [
+   52,
+   64
+  ],
+  "calls": 4.7,
+  "seconds": 17.2
+ },
+ "once": {
+  "n": 128,
+  "right": 90,
+  "missed": [
+   21,
+   78
+  ],
+  "cleared": [
+   33,
+   50
+  ],
+  "unsure": 0,
+  "stable": [
+   54,
+   64
+  ],
+  "calls": 1.0,
+  "seconds": 3.2
+ },
+ "paragraph": {
+  "n": 128,
+  "right": 95,
+  "missed": [
+   15,
+   78
+  ],
+  "cleared": [
+   34,
+   50
+  ],
+  "unsure": 6,
+  "stable": [
+   55,
+   64
+  ],
+  "calls": 1.0,
+  "seconds": 5.2
+ }
+}

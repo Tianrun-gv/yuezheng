@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuezheng.mapper.EssayVersionMapper">
+
+  <resultMap id="progress" type="com.yuezheng.mapper.EssayVersionMapper$Progress">
+    <constructor>
+      <arg column="assignment_id" javaType="long" name="assignmentId"/>
+      <arg column="student_id" javaType="long" name="studentId"/>
+      <arg column="student" javaType="string" name="student"/>
+      <arg column="version_id" javaType="long" name="versionId"/>
+      <arg column="n" javaType="int" name="n"/>
+      <arg column="title" javaType="string" name="title"/>
+      <arg column="status" javaType="string" name="status"/>
+      <arg column="draft_status" javaType="string" name="draftStatus"/>
+      <arg column="flags" javaType="string" name="flags"/>
+      <arg column="final_score" javaType="int" name="finalScore"/>
+      <arg column="outcome" javaType="string" name="outcome"/>
+      <arg column="ever_published" javaType="boolean" name="everPublished"/>
+    </constructor>
+  </resultMap>
+
+  <!-- 从班级名单出发，没交的学生也会有一行 -->
+  <select id="latest" resultMap="progress">
+    SELECT a.id AS assignment_id, u.id AS student_id, u.name AS student,
+           v.id AS version_id, v.n, v.title, v.status,
+           d.status AS draft_status, d.flags, p.final_score, r.outcome,
+           EXISTS (SELECT 1 FROM essay_version o WHERE o.essay_id = e.id AND o.publication_id IS NOT NULL) AS ever_published
+    FROM assignment a
+    JOIN clazz_member m ON m.clazz_id = a.clazz_id
+    JOIN sys_user u ON u.id = m.user_id AND u.role = 'STUDENT'
+    LEFT JOIN essay e ON e.assignment_id = a.id AND e.student_id = u.id
+    LEFT JOIN essay_version v ON v.essay_id = e.id
+         AND v.n = (SELECT MAX(x.n) FROM essay_version x WHERE x.essay_id = e.id)
+    LEFT JOIN ai_draft d ON d.id = v.draft_id
+    LEFT JOIN publication p ON p.id = v.publication_id
+    LEFT JOIN teacher_review r ON r.version_id = v.id
+    WHERE a.id IN <foreach collection="assignments" item="i" open="(" separator="," close=")">#{i}</foreach>
+      AND (u.enabled = TRUE OR e.id IS NOT NULL)
+    <if test="student != null">AND u.id = #{student}</if>
+    ORDER BY a.id, u.id
+  </select>
+
+  <resultMap id="past" type="com.yuezheng.mapper.EssayVersionMapper$PastCall">
+    <constructor>
+      <arg column="content" javaType="string" name="content"/>
+      <arg column="score" javaType="int" name="score"/>
+    </constructor>
+  </resultMap>
+
+  <select id="pastCalls" resultMap="past">
+    SELECT d.content, i.score
+    FROM publication p
+    JOIN essay_version v ON v.publication_id = p.id
+    JOIN ai_draft d ON d.id = v.draft_id
+    JOIN teacher_review_item i ON i.version_id = v.id AND i.dim = '内容'
+    JOIN essay e ON e.id = v.essay_id
+    JOIN assignment a ON a.id = e.assignment_id
+    WHERE a.topic_id = #{topic} AND p.teacher_id = #{teacher} AND v.id != #{except}
+      AND d.flags LIKE '%off_topic%'
+    ORDER BY p.id DESC
+    LIMIT 5
+  </select>
+</mapper>

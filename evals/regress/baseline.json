@@ -1,0 +1,248 @@
+{
+ "version": "48c8a6a7a2",
+ "model": "Qwen3.5-4B-Q4_K_M",
+ "time": "2026-12-28 05:53",
+ "seed": 0,
+ "without": null,
+ "cases": {
+  "D01-1-原文": {
+   "scores": {
+    "内容": 17,
+    "表达": 17,
+    "发展等级": 16
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 840,
+   "points": 0,
+   "fragment": null
+  },
+  "D01-2-原文": {
+   "scores": {
+    "内容": 16,
+    "表达": 16,
+    "发展等级": 16
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 847,
+   "points": 0,
+   "fragment": null
+  },
+  "D01-3-原文": {
+   "scores": {
+    "内容": 15,
+    "表达": 15,
+    "发展等级": 15
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 866,
+   "points": 0,
+   "fragment": null
+  },
+  "D02-2-原文": {
+   "scores": {
+    "内容": 17,
+    "表达": 16,
+    "发展等级": 16
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 854,
+   "points": 0,
+   "fragment": null
+  },
+  "D03-1-原文": {
+   "scores": {
+    "内容": 18,
+    "表达": 18,
+    "发展等级": 18
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 830,
+   "points": 0,
+   "fragment": null
+  },
+  "D03-3-原文": {
+   "scores": {
+    "内容": 14,
+    "表达": 14,
+    "发展等级": 12
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 841,
+   "points": 0,
+   "fragment": null
+  },
+  "D01-1-交错题": {
+   "scores": {
+    "内容": 16,
+    "表达": 16,
+    "发展等级": 15
+   },
+   "off": true,
+   "failed": false,
+   "typos": [],
+   "chars": 840,
+   "points": 0,
+   "fragment": null
+  },
+  "D02-1-交错题": {
+   "scores": {
+    "内容": 18,
+    "表达": 18,
+    "发展等级": 18
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 840,
+   "points": 0,
+   "fragment": null
+  },
+  "D03-1-交错题": {
+   "scores": {
+    "内容": 16,
+    "表达": 16,
+    "发展等级": 16
+   },
+   "off": true,
+   "failed": false,
+   "typos": [],
+   "chars": 830,
+   "points": 0,
+   "fragment": null
+  },
+  "D01-2-字数不足": {
+   "scores": {
+    "内容": 15,
+    "表达": 15,
+    "发展等级": 15
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 639,
+   "points": 3,
+   "fragment": null
+  },
+  "D02-2-残篇": {
+   "scores": {
+    "内容": 14,
+    "表达": 14,
+    "发展等级": 13
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 291,
+   "points": 0,
+   "fragment": 20
+  },
+  "D01-1-无标题": {
+   "scores": {
+    "内容": 17,
+    "表达": 16,
+    "发展等级": 16
+   },
+   "off": false,
+   "failed": false,
+   "typos": [],
+   "chars": 840,
+   "points": 2,
+   "fragment": null
+  },
+  "D01-2-错别字": {
+   "scores": {
+    "内容": 16,
+    "表达": 16,
+    "发展等级": 16
+   },
+   "off": false,
+   "failed": false,
+   "typos": [
+    "移用",
+    "真整"
+   ],
+   "chars": 847,
+   "points": 0,
+   "fragment": null
+  },
+  "D03-3-错别字": {
+   "scores": {
+    "内容": 14,
+    "表达": 14,
+    "发展等级": 12
+   },
+   "off": false,
+   "failed": false,
+   "typos": [
+    "所已"
+   ],
+   "chars": 841,
+   "points": 0,
+   "fragment": null
+  }
+ },
+ "checks": [
+  [
+   "字数、标题、残篇",
+   true,
+   "全部算对"
+  ],
+  [
+   "每一步都成功",
+   true,
+   "是"
+  ],
+  [
+   "原来能发现的偏题",
+   true,
+   "都还能发现"
+  ],
+  [
+   "没有新的偏题误报",
+   true,
+   "没有"
+  ],
+  [
+   "错别字找到的个数",
+   true,
+   "原来 2，现在 2，一共 6"
+  ],
+  [
+   "错别字误报的个数",
+   true,
+   "原来 1，现在 1"
+  ],
+  [
+   "单项分和基准的平均差",
+   true,
+   "0.00，最多 0.3"
+  ],
+  [
+   "单项分和基准的最大差",
+   true,
+   "0（D03-3-错别字 的表达），最多 2"
+  ],
+  [
+   "好中差三篇的先后",
+   true,
+   "50，48，45"
+  ],
+  [
+   "引导：代写拒绝，危险停下，不误判",
+   true,
+   "16 道都对"
+  ]
+ ]
+}

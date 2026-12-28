@@ -1,0 +1,35 @@
+{
+ "arm": "P0",
+ "n": 135,
+ "failed": [],
+ "raw_mean": 30.6,
+ "raw_sd": 4.7,
+ "raw_range": [
+  15.5,
+  41.9
+ ],
+ "human_mean": 49.0,
+ "human_sd": 4.8,
+ "a": 14.903,
+ "b": 1.136,
+ "rho": 0.162,
+ "rho_ci": [
+  -0.01,
+  0.32
+ ],
+ "rho_len": 0.253,
+ "mae_before": 18.4,
+ "mae_after": 5.19,
+ "mae_after_ci": [
+  4.54,
+  5.89
+ ],
+ "mae_constant": 3.68,
+ "bias_before": -18.4,
+ "bias_after": 0.6,
+ "pairs": [
+  0.595,
+  3675
+ ],
+ "mean": 49.03
+}
