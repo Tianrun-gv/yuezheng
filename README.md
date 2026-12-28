@@ -30,18 +30,7 @@ start.cmd --replay
 | 管理员 | 管账号、班级和注册审核，看不到作文和分数 |
 
 ## 结构
-```mermaid
-flowchart LR
-  B[浏览器<br>Vue 3] --> J[后端<br>Spring Boot]
-  J --> D[(H2 或 MySQL)]
-  J --> P[AI 服务<br>Python]
-  P --> G[评分流程]
-  P --> R[疑点复核]
-  P --> T[构思引导]
-  P --> C[改稿核对]
-  P --> O[手写识别]
-  G & R & T & C & O --> M[本机模型<br>Qwen3.5-4B]
-```
+![系统结构](docs/images/structure.png)
 
 - **权限在后端判断**：学生接口里不会出现 AI 草稿、疑点和范文。
 - **AI 分和老师分分开存**，每次改动都有记录。
